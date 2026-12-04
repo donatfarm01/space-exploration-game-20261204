@@ -103,12 +103,15 @@ export function updateShip(ship, world, thrust, dt) {
     const dx = ship.x - rock.x;
     const dy = ship.y - rock.y;
     const d = Math.hypot(dx, dy);
-    if (d < rock.r + SHIP_RADIUS && d > 0) {
+    if (d < rock.r + SHIP_RADIUS) {
+      // A dead-centre hit has no direction of its own; shove right.
+      const nx = d > 0 ? dx / d : 1;
+      const ny = d > 0 ? dy / d : 0;
       ship.hull = Math.max(0, ship.hull - ASTEROID_DAMAGE);
-      ship.vx = (dx / d) * 190;
-      ship.vy = (dy / d) * 190;
-      ship.x = rock.x + (dx / d) * (rock.r + SHIP_RADIUS + 2);
-      ship.y = rock.y + (dy / d) * (rock.r + SHIP_RADIUS + 2);
+      ship.vx = nx * 190;
+      ship.vy = ny * 190;
+      ship.x = rock.x + nx * (rock.r + SHIP_RADIUS + 2);
+      ship.y = rock.y + ny * (rock.r + SHIP_RADIUS + 2);
       events.push('hit-asteroid');
       break;
     }

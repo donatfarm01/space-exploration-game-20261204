@@ -61,8 +61,6 @@ export function buildWorld() {
       r: range(rng, 9, 26),
       spin: range(rng, -0.6, 0.6),
       angle: range(rng, 0, Math.PI * 2),
-      driftX: range(rng, -6, 6),
-      driftY: range(rng, -4, 4),
       shade: rangeInt(rng, 90, 150),
     });
   }

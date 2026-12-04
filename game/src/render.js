@@ -105,14 +105,14 @@ function drawMaw(ctx, world, cam, time) {
   ctx.fillText('THE MAW — keep clear', x, y + m.radius + 26);
 }
 
-function drawAsteroids(ctx, world, cam) {
+function drawAsteroids(ctx, world, cam, time) {
   for (const rock of world.asteroids) {
     const x = rock.x - cam.x;
     const y = rock.y - cam.y;
     if (x < -40 || x > VIEW_W + 40 || y < -40 || y > VIEW_H + 40) continue;
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(rock.angle);
+    ctx.rotate(rock.angle + time * rock.spin);
     ctx.fillStyle = `rgb(${rock.shade}, ${rock.shade - 8}, ${rock.shade - 18})`;
     ctx.beginPath();
     for (let i = 0; i < 8; i++) {
@@ -508,7 +508,7 @@ export function drawFrame(ctx, game, time) {
   drawStarfield(ctx, world, cam, time);
   drawBallow(ctx, world, cam);
   drawMaw(ctx, world, cam, time);
-  drawAsteroids(ctx, world, cam);
+  drawAsteroids(ctx, world, cam, time);
   for (const site of world.sites) drawSite(ctx, site, cam, time, game.nearSite === site);
   drawScan(ctx, game.scan, cam);
   drawNavLine(ctx, ship, game.autopilotTarget, cam);
